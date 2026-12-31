@@ -1,9 +1,9 @@
-name: Screen Recorder v1.3.0 RC1 Android build
+name: Screen Recorder v1.3.1 Simple Edition Android build
 on:
   push:
     branches: [screen-recorder-teaching-edition]
     paths:
-      - build-assets/champaks_screen_recorder_v13_rc1.zip.b64
+      - build-assets/champaks_screen_recorder_v131_simple.zip.b64
       - .github/workflows/screenrecorder-v13-release.yml
   workflow_dispatch:
 permissions:
@@ -25,7 +25,7 @@ jobs:
       - name: Unpack source and verify archive
         run: |
           mkdir -p /tmp/screenrecorder-v13
-          base64 -d build-assets/champaks_screen_recorder_v13_rc1.zip.b64 > /tmp/screenrecorder-v13/source.zip
+          base64 -d build-assets/champaks_screen_recorder_v131_simple.zip.b64 > /tmp/screenrecorder-v13/source.zip
           unzip -t /tmp/screenrecorder-v13/source.zip | tail -1
           unzip -q /tmp/screenrecorder-v13/source.zip -d /tmp/screenrecorder-v13
           flutter --version
@@ -57,23 +57,23 @@ jobs:
       - name: Build unsigned release AAB
         working-directory: /tmp/screenrecorder-v13/champaks_screen_recorder
         run: |
-          flutter build appbundle --release --build-name=1.3.0 --build-number=11
+          flutter build appbundle --release --build-name=1.3.0 --build-number=12
           python3 scripts/assert_unsigned_aab.py build/app/outputs/bundle/release/app-release.aab
       - name: Stage unsigned release artifact
         run: |
           mkdir -p artifacts
-          cp /tmp/screenrecorder-v13/champaks_screen_recorder/build/app/outputs/bundle/release/app-release.aab artifacts/Champaks-Screen-Recorder-v1.3.0-build11-unsigned.aab
+          cp /tmp/screenrecorder-v13/champaks_screen_recorder/build/app/outputs/bundle/release/app-release.aab artifacts/Champaks-Screen-Recorder-v1.3.1-build12-unsigned.aab
           sha256sum artifacts/*.aab > artifacts/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: Champaks-Screen-Recorder-v1.3.0-Build11-Unsigned-AAB
+          name: Champaks-Screen-Recorder-v1.3.1-Build12-Unsigned-AAB
           path: artifacts/
           if-no-files-found: error
       - name: Build debug test APK
         working-directory: /tmp/screenrecorder-v13/champaks_screen_recorder
-        run: flutter build apk --debug --build-name=1.3.0 --build-number=11
+        run: flutter build apk --debug --build-name=1.3.0 --build-number=12
       - uses: actions/upload-artifact@v4
         with:
-          name: Champaks-Screen-Recorder-v1.3.0-Build11-Debug-APK
+          name: Champaks-Screen-Recorder-v1.3.1-Build12-Debug-APK
           path: /tmp/screenrecorder-v13/champaks_screen_recorder/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
