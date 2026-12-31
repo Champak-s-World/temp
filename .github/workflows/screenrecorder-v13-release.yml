@@ -54,10 +54,18 @@ jobs:
         run: |
           flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter test
+      - name: Build debug test APK
+        working-directory: /tmp/screenrecorder-v13/champaks_screen_recorder
+        run: flutter build apk --debug --build-name=1.3.1 --build-number=12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Champaks-Screen-Recorder-v1.3.1-Build12-Debug-APK
+          path: /tmp/screenrecorder-v13/champaks_screen_recorder/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
       - name: Build unsigned release AAB
         working-directory: /tmp/screenrecorder-v13/champaks_screen_recorder
         run: |
-          flutter build appbundle --release --build-name=1.3.0 --build-number=12
+          flutter build appbundle --release --build-name=1.3.1 --build-number=12
           python3 scripts/assert_unsigned_aab.py build/app/outputs/bundle/release/app-release.aab
       - name: Stage unsigned release artifact
         run: |
@@ -68,12 +76,4 @@ jobs:
         with:
           name: Champaks-Screen-Recorder-v1.3.1-Build12-Unsigned-AAB
           path: artifacts/
-          if-no-files-found: error
-      - name: Build debug test APK
-        working-directory: /tmp/screenrecorder-v13/champaks_screen_recorder
-        run: flutter build apk --debug --build-name=1.3.0 --build-number=12
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Champaks-Screen-Recorder-v1.3.1-Build12-Debug-APK
-          path: /tmp/screenrecorder-v13/champaks_screen_recorder/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
