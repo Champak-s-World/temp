@@ -1,4 +1,4 @@
-const CACHE_NAME = "curesia-site-v2";
+const CACHE_NAME = "curesia-site-v3";
 const CORE_FILES = [
   "/",
   "/index.html",
@@ -12,6 +12,7 @@ const CORE_FILES = [
   "/offline.html",
   "/site.webmanifest",
   "/assets/00fullLogo.png",
+  "/assets/fullLogo.png",
   "/assets/og-image.jpg",
   "/assets/app-icons/icon-192.png",
   "/assets/app-icons/icon-512.png"
